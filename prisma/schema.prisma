@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Race {
+  id          Int      @id @default(autoincrement())
+  name        String
+  date        DateTime
+  city        String
+  region      String
+  distance    String
+  type        String   @default("Carrera Popular")
+  website     String
+  inscription String?
+  price       String?
+  notes       String?
+  createdAt   DateTime @default(now())
+}

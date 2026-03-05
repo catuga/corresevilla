@@ -1,0 +1,205 @@
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+async function main() {
+  await prisma.race.deleteMany();
+
+  const races = [
+    {
+      name: "Maratón de Sevilla",
+      date: new Date("2026-02-22T09:00:00Z"),
+      city: "Sevilla",
+      region: "Sevilla",
+      distance: "42K",
+      type: "Maratón",
+      website: "https://www.maratondesevilla.es",
+      inscription: "https://www.maratondesevilla.es/inscripcion",
+      price: "45€",
+      notes: "Una de las maratones más rápidas de España. Circuito urbano plano.",
+    },
+    {
+      name: "Media Maratón de Sevilla",
+      date: new Date("2026-02-22T09:00:00Z"),
+      city: "Sevilla",
+      region: "Sevilla",
+      distance: "21K",
+      type: "Media Maratón",
+      website: "https://www.maratondesevilla.es",
+      inscription: "https://www.maratondesevilla.es/inscripcion",
+      price: "25€",
+      notes: "Prueba hermana del Maratón de Sevilla. Salida y meta en el mismo lugar.",
+    },
+    {
+      name: "10K Nocturna de Málaga",
+      date: new Date("2026-03-14T20:00:00Z"),
+      city: "Málaga",
+      region: "Málaga",
+      distance: "10K",
+      type: "Carrera Popular",
+      website: "https://www.nocturnamalaga.es",
+      inscription: "https://www.nocturnamalaga.es/inscripcion",
+      price: "18€",
+      notes: "Carrera nocturna por el centro histórico de Málaga.",
+    },
+    {
+      name: "Trail Sierra Nevada",
+      date: new Date("2026-04-25T08:00:00Z"),
+      city: "Granada",
+      region: "Granada",
+      distance: "Trail",
+      type: "Trail Running",
+      website: "https://www.trailsierranevada.es",
+      inscription: "https://www.trailsierranevada.es/inscripcion",
+      price: "35€",
+      notes: "Trail de montaña por Sierra Nevada. Desnivel acumulado: 2.500m. Distancia: 42km.",
+    },
+    {
+      name: "5K Parque Alamillo",
+      date: new Date("2026-04-05T10:00:00Z"),
+      city: "Sevilla",
+      region: "Sevilla",
+      distance: "5K",
+      type: "Carrera Popular",
+      website: "https://www.carrerasevilla.es",
+      inscription: "https://www.carrerasevilla.es/alamillo",
+      price: "8€",
+      notes: "Carrera popular por el Parque del Alamillo. Apta para toda la familia.",
+    },
+    {
+      name: "Media Maratón de Córdoba",
+      date: new Date("2026-05-10T09:30:00Z"),
+      city: "Córdoba",
+      region: "Córdoba",
+      distance: "21K",
+      type: "Media Maratón",
+      website: "https://www.mediamaratoncordoba.es",
+      inscription: "https://www.mediamaratoncordoba.es/inscripcion",
+      price: "22€",
+      notes: "Recorre los principales monumentos de la ciudad. Paso por la Mezquita-Catedral.",
+    },
+    {
+      name: "10K Cádiz Costa",
+      date: new Date("2026-05-24T09:00:00Z"),
+      city: "Cádiz",
+      region: "Cádiz",
+      distance: "10K",
+      type: "Carrera Popular",
+      website: "https://www.10kcadiz.es",
+      inscription: "https://www.10kcadiz.es/inscripcion",
+      price: "15€",
+      notes: "Carrera por el litoral de Cádiz con vistas al Atlántico.",
+    },
+    {
+      name: "Vuelta al Parque María Luisa",
+      date: new Date("2026-06-07T09:00:00Z"),
+      city: "Sevilla",
+      region: "Sevilla",
+      distance: "5K",
+      type: "Carrera Popular",
+      website: "https://www.carrerasevilla.es",
+      inscription: "https://www.carrerasevilla.es/marialuisa",
+      price: "10€",
+      notes: "Carrera popular en el parque más emblemático de Sevilla.",
+    },
+    {
+      name: "Trail Doñana",
+      date: new Date("2026-06-21T07:00:00Z"),
+      city: "Almonte",
+      region: "Huelva",
+      distance: "Trail",
+      type: "Trail Running",
+      website: "https://www.traildonana.es",
+      inscription: "https://www.traildonana.es/inscripcion",
+      price: "40€",
+      notes: "Trail por el Parque Nacional de Doñana. 30km por arenas, marismas y pinares.",
+    },
+    {
+      name: "10K Popular de Jerez",
+      date: new Date("2026-07-05T08:00:00Z"),
+      city: "Jerez de la Frontera",
+      region: "Cádiz",
+      distance: "10K",
+      type: "Carrera Popular",
+      website: "https://www.carrerasjerez.es",
+      inscription: "https://www.carrerasjerez.es/10k",
+      price: "12€",
+      notes: "Carrera popular por las calles del centro histórico de Jerez.",
+    },
+    {
+      name: "Media Maratón de Granada",
+      date: new Date("2026-09-20T09:00:00Z"),
+      city: "Granada",
+      region: "Granada",
+      distance: "21K",
+      type: "Media Maratón",
+      website: "https://www.mediamaratongranada.es",
+      inscription: "https://www.mediamaratongranada.es/inscripcion",
+      price: "20€",
+      notes: "Recorre los barrios históricos de Granada. Paso por el Albaicín y la Alhambra.",
+    },
+    {
+      name: "10K Almería Ciudad",
+      date: new Date("2026-10-11T09:30:00Z"),
+      city: "Almería",
+      region: "Almería",
+      distance: "10K",
+      type: "Carrera Popular",
+      website: "https://www.carrerasalmeria.es",
+      inscription: "https://www.carrerasalmeria.es/10k",
+      price: "14€",
+      notes: "Circuito urbano por el centro de Almería.",
+    },
+    {
+      name: "Maratón de Málaga",
+      date: new Date("2026-11-08T08:30:00Z"),
+      city: "Málaga",
+      region: "Málaga",
+      distance: "42K",
+      type: "Maratón",
+      website: "https://www.maratonmalaga.com",
+      inscription: "https://www.maratonmalaga.com/inscripcion",
+      price: "50€",
+      notes: "Maratón internacional de Málaga. Circuito urbano por el paseo marítimo.",
+    },
+    {
+      name: "5K Solidaria Huelva",
+      date: new Date("2026-11-22T10:00:00Z"),
+      city: "Huelva",
+      region: "Huelva",
+      distance: "5K",
+      type: "Carrera Popular",
+      website: "https://www.carrerahuelva.es",
+      inscription: "https://www.carrerahuelva.es/solidaria",
+      price: "5€",
+      notes: "Carrera solidaria a beneficio de la Cruz Roja local. Apta para todas las edades.",
+    },
+    {
+      name: "Cross Popular de Úbeda",
+      date: new Date("2026-12-06T10:30:00Z"),
+      city: "Úbeda",
+      region: "Jaén",
+      distance: "10K",
+      type: "Cross",
+      website: "https://www.carrerasjaen.es",
+      inscription: "https://www.carrerasjaen.es/ubeda",
+      price: "10€",
+      notes: "Cross popular por los alrededores del casco histórico de Úbeda, Patrimonio de la Humanidad.",
+    },
+  ];
+
+  for (const race of races) {
+    await prisma.race.create({ data: race });
+  }
+
+  console.log(`✅ Seeded ${races.length} races`);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
